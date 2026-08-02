@@ -1,0 +1,390 @@
+{
+  "tesserae_compat": "1.x",
+  "name": "goodreads_shelf",
+  "version": "0.1.0",
+  "kind": "widget",
+  "description": "Your Goodreads bookshelf — recent reads, ratings, covers and reading stats from a public shelf's RSS feed (no API key needed).",
+  "icon": "ph-books",
+  "requires": [
+    "network:www.goodreads.com",
+    "settings:plugin"
+  ],
+  "settings": [
+    {
+      "name": "user_id",
+      "type": "string",
+      "label": "Goodreads user ID or profile URL",
+      "secret": false
+    }
+  ],
+  "supports": {
+    "sizes": [
+      "xs",
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "cell_options": [
+    {
+      "name": "title",
+      "type": "string",
+      "label": "Title",
+      "default": "Bookshelf"
+    },
+    {
+      "name": "user_id",
+      "type": "string",
+      "label": "User ID / profile URL (overrides plugin setting)",
+      "default": ""
+    },
+    {
+      "name": "shelf",
+      "type": "select",
+      "label": "Shelf",
+      "default": "read",
+      "choices": [
+        {
+          "value": "read",
+          "label": "Read"
+        },
+        {
+          "value": "currently-reading",
+          "label": "Currently reading"
+        },
+        {
+          "value": "to-read",
+          "label": "Want to read"
+        }
+      ]
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "label": "Books shown",
+      "default": 6
+    },
+    {
+      "name": "show_covers",
+      "type": "boolean",
+      "label": "Show cover art",
+      "default": true
+    },
+    {
+      "name": "refresh_min",
+      "type": "number",
+      "label": "Refresh (minutes)",
+      "default": 60
+    }
+  ],
+  "fragments": [
+    {
+      "id": "items",
+      "label": "Book list",
+      "w": 220,
+      "h": 180
+    },
+    {
+      "id": "stats",
+      "label": "Reading stats",
+      "w": 160,
+      "h": 100
+    }
+  ],
+  "data_schema": {
+    "fields": [
+      {
+        "name": "books[].added_at",
+        "label": "Added at",
+        "type": "arr"
+      },
+      {
+        "name": "books[].author",
+        "label": "Author",
+        "type": "arr"
+      },
+      {
+        "name": "books[].avg_rating",
+        "label": "Avg rating",
+        "type": "arr"
+      },
+      {
+        "name": "books[].image",
+        "label": "Image",
+        "type": "arr"
+      },
+      {
+        "name": "books[].pages",
+        "label": "Pages",
+        "type": "arr"
+      },
+      {
+        "name": "books[].rating",
+        "label": "Rating",
+        "type": "arr"
+      },
+      {
+        "name": "books[].read_at",
+        "label": "Read at",
+        "type": "arr"
+      },
+      {
+        "name": "books[].read_display",
+        "label": "Read display",
+        "type": "arr"
+      },
+      {
+        "name": "books[].series",
+        "label": "Series",
+        "type": "arr"
+      },
+      {
+        "name": "books[].series_num",
+        "label": "Series num",
+        "type": "arr"
+      },
+      {
+        "name": "books[].shelves",
+        "label": "Shelves",
+        "type": "arr"
+      },
+      {
+        "name": "books[].title",
+        "label": "Title",
+        "type": "arr"
+      },
+      {
+        "name": "books[].title_full",
+        "label": "Title full",
+        "type": "arr"
+      },
+      {
+        "name": "books[].year",
+        "label": "Year",
+        "type": "arr"
+      },
+      {
+        "name": "current[].added_at",
+        "label": "Added at",
+        "type": "arr"
+      },
+      {
+        "name": "current[].author",
+        "label": "Author",
+        "type": "arr"
+      },
+      {
+        "name": "current[].avg_rating",
+        "label": "Avg rating",
+        "type": "arr"
+      },
+      {
+        "name": "current[].image",
+        "label": "Image",
+        "type": "arr"
+      },
+      {
+        "name": "current[].pages",
+        "label": "Pages",
+        "type": "arr"
+      },
+      {
+        "name": "current[].rating",
+        "label": "Rating",
+        "type": "arr"
+      },
+      {
+        "name": "current[].read_at",
+        "label": "Read at",
+        "type": "arr"
+      },
+      {
+        "name": "current[].read_display",
+        "label": "Read display",
+        "type": "arr"
+      },
+      {
+        "name": "current[].series",
+        "label": "Series",
+        "type": "arr"
+      },
+      {
+        "name": "current[].series_num",
+        "label": "Series num",
+        "type": "arr"
+      },
+      {
+        "name": "current[].shelves",
+        "label": "Shelves",
+        "type": "arr"
+      },
+      {
+        "name": "current[].title",
+        "label": "Title",
+        "type": "arr"
+      },
+      {
+        "name": "current[].title_full",
+        "label": "Title full",
+        "type": "arr"
+      },
+      {
+        "name": "current[].year",
+        "label": "Year",
+        "type": "arr"
+      },
+      {
+        "name": "fetched_at",
+        "label": "Fetched at",
+        "type": "num"
+      },
+      {
+        "name": "shelf",
+        "label": "Shelf",
+        "type": "str"
+      },
+      {
+        "name": "stats.avg_rating",
+        "label": "Avg rating",
+        "type": "num"
+      },
+      {
+        "name": "stats.count",
+        "label": "Count",
+        "type": "num"
+      },
+      {
+        "name": "stats.five_star",
+        "label": "Five star",
+        "type": "num"
+      },
+      {
+        "name": "stats.pages",
+        "label": "Pages",
+        "type": "num"
+      },
+      {
+        "name": "stats.this_year",
+        "label": "This year",
+        "type": "num"
+      },
+      {
+        "name": "user",
+        "label": "User",
+        "type": "str"
+      }
+    ],
+    "sample": {
+      "books": [
+        {
+          "added_at": 1780402978,
+          "author": "Alexandre Dumas",
+          "avg_rating": 4.31,
+          "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.…",
+          "pages": 1276,
+          "rating": 5,
+          "read_at": null,
+          "read_display": "",
+          "series": "",
+          "series_num": null,
+          "shelves": "",
+          "title": "The Count of Monte Cristo",
+          "title_full": "The Count of Monte Cristo",
+          "year": 1846
+        },
+        {
+          "added_at": 1779417391,
+          "author": "Patrick Radden Keefe",
+          "avg_rating": 4.31,
+          "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.…",
+          "pages": 361,
+          "rating": 5,
+          "read_at": 1779148800,
+          "read_display": "May 2026",
+          "series": "",
+          "series_num": null,
+          "shelves": "crime, nonfiction, england",
+          "title": "London Falling: A Mysterious Death in a Gilded City and a Fa…",
+          "title_full": "London Falling: A Mysterious Death in a Gilded City and a Fa…",
+          "year": 2026
+        },
+        {
+          "added_at": 1778878142,
+          "author": "Charlotte Brontë",
+          "avg_rating": 4.18,
+          "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.…",
+          "pages": 490,
+          "rating": 3,
+          "read_at": null,
+          "read_display": "",
+          "series": "",
+          "series_num": null,
+          "shelves": "",
+          "title": "Jane Eyre",
+          "title_full": "Jane Eyre",
+          "year": 1847
+        }
+      ],
+      "current": [
+        {
+          "added_at": 1785671312,
+          "author": "James Ponti",
+          "avg_rating": 4.78,
+          "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.…",
+          "pages": 384,
+          "rating": 0,
+          "read_at": null,
+          "read_display": "",
+          "series": "City Spies",
+          "series_num": 7.0,
+          "shelves": "currently-reading",
+          "title": "Europa",
+          "title_full": "Europa (City Spies #7)",
+          "year": 2026
+        },
+        {
+          "added_at": 1782144128,
+          "author": "Sebastian Mallaby",
+          "avg_rating": 4.38,
+          "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.…",
+          "pages": 480,
+          "rating": 0,
+          "read_at": null,
+          "read_display": "",
+          "series": "",
+          "series_num": null,
+          "shelves": "currently-reading",
+          "title": "The Infinity Machine: Demis Hassabis, DeepMind, and the Ques…",
+          "title_full": "The Infinity Machine: Demis Hassabis, DeepMind, and the Ques…",
+          "year": null
+        },
+        {
+          "added_at": 1781476451,
+          "author": "Kurt Vonnegut Jr.",
+          "avg_rating": 4.11,
+          "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.…",
+          "pages": 275,
+          "rating": 0,
+          "read_at": null,
+          "read_display": "",
+          "series": "",
+          "series_num": null,
+          "shelves": "currently-reading",
+          "title": "Slaughterhouse-Five",
+          "title_full": "Slaughterhouse-Five",
+          "year": 1969
+        }
+      ],
+      "fetched_at": 1785674303,
+      "shelf": "read",
+      "stats": {
+        "avg_rating": 4.2,
+        "count": 50,
+        "five_star": 20,
+        "pages": 23012,
+        "this_year": 8
+      },
+      "user": "Otis"
+    }
+  }
+}
